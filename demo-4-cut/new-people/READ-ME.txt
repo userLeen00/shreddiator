@@ -1,0 +1,6 @@
+Put a photo here to replace a hooded figure. Name it after the person:
+
+osama   adam   mareya   yanal   omar   liya   ezz   ameen   leen
+
+Example: osama.png. It can be png, webp or jpg. A png or webp with the background removed looks best.
+Then double-click "build.command" in the folder above.

@@ -1,0 +1,28 @@
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(inter.woff2) format("woff2")}
+:root{--steel:#d3d7da;--ink:#15181b;--mid:#5c646b}
+*{box-sizing:border-box;margin:0}
+html{background:#8e959b;color:var(--ink);font:500 17px/1.45 Inter,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+#view{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;transition:opacity .28s;touch-action:pan-y}
+body.loading #view,body.blink #view{opacity:0}
+body.grab{cursor:grab}body.grabbing{cursor:grabbing;user-select:none;-webkit-user-select:none}
+#demo,#hint,#nav{position:fixed;z-index:2}
+#demo{top:16px;left:16px;padding:7px 12px;background:var(--steel);font-size:14px;border-radius:2px}
+#hint{left:16px;bottom:16px;padding:8px 14px;background:var(--steel);font-size:15px;white-space:nowrap;border-radius:2px;transition:opacity .35s,visibility .35s}
+#hint.off{opacity:0;visibility:hidden}
+#nav{left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;background:var(--ink);border-radius:2px;overflow:hidden}
+#nav a{color:var(--steel);text-decoration:none;font-size:15px;padding:12px 17px;min-height:44px;transition:background .2s}
+#nav a:hover{background:#343a40}
+#nav a[aria-current]{background:var(--steel);color:var(--ink)}
+#nav a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+#walk section{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#walk .flat{display:none}
+@media(max-width:900px){#nav a{padding:12px 9px;font-size:14px}#hint{font-size:14px;left:50%;bottom:74px;transform:translateX(-50%)}#demo{top:12px;left:12px;font-size:13px}}
+/* no WebGL: the same story as a plain page */
+body.plain{overflow:auto;background:var(--steel)}
+body.plain #view,body.plain #hint{display:none}
+body.plain #walk{height:auto!important;max-width:760px;margin:auto;padding:72px 20px 110px}
+body.plain #walk section{position:static;width:auto;height:auto;clip-path:none;white-space:normal;overflow:visible;padding:0 0 64px}
+body.plain #walk .flat{display:block;max-width:100%;max-height:80vh;margin:18px 0}
+body.plain h1,body.plain h2{font-weight:850;letter-spacing:-.01em;font-size:clamp(34px,8vw,60px);line-height:1.1;margin-bottom:10px}
+body.plain li{margin:8px 0}

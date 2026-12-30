@@ -1,0 +1,8 @@
+*
+!demo-4-cut/
+!demo-4-cut/**
+!demo-5-steel/
+!demo-5-steel/**
+demo-4-cut/incoming/
+demo-5-steel/incoming/
+**/.DS_Store

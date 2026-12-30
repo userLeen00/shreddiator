@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070605">
+<title>Shreddiator. Only one will stand.</title>
+<meta name="description" content="Shreddiator, a combat robot built by students of HTU. See it in pieces, follow the team, and watch it fight.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M0 0H10V10H0Z' fill='%23070605'/%3E%3Cpath d='M1 1H9L5 9Z' fill='%23ff6a1f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="loading">
+<header id="bar"><a id="brand" href="#start" aria-label="Shreddiator, back to the start"></a>
+  <nav id="nav" aria-label="Parts of the page"><a href="#start">Start</a><a href="#robot">Robot</a><a href="#story">Story</a><a href="#fight">Fight</a><a href="#won">Awards</a><a href="#team">Team</a></nav>
+  <div id="tools"><button id="play" type="button" aria-pressed="false">Play</button><button id="sound" type="button" aria-pressed="false">Sound</button></div></header>
+<main>
+  <section id="start"><div class="back"></div><div class="front">
+    <h1 class="sr">Shreddiator</h1><p class="tag">Built to fight for its life.</p>
+    <div id="enter"><button type="button" data-s="1">Enter with sound</button><button type="button">Enter without sound</button></div><p id="hint" aria-hidden="true">Scroll</p></div></section>
+  <section id="robot"><div class="back"></div><div class="front"></div></section>
+  <section id="story"><div class="back"></div><div class="front"></div></section>
+  <section id="fight"><div class="back"></div><div class="front"></div></section>
+  <section id="won"><div class="back"></div><div class="front"></div></section>
+  <section id="team"><div class="back"></div><div class="front"></div></section>
+  <section id="end"><div class="back"></div><div class="front"></div></section>
+</main>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="smoke" aria-hidden="true"><i></i><i></i></div><div id="dark" aria-hidden="true"></div>
+<dialog id="big" aria-label="Picture"><button type="button" class="x" aria-label="Close">Close</button><button type="button" class="prev" aria-label="Picture before">Back</button><figure></figure><button type="button" class="next" aria-label="Next picture">Next</button></dialog>
+<script src="assets/app.js"></script>
+</body>
+</html>
