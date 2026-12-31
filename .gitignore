@@ -3,6 +3,9 @@
 !demo-4-cut/**
 !demo-5-steel/
 !demo-5-steel/**
+!demo-6-king/
+!demo-6-king/**
 demo-4-cut/incoming/
 demo-5-steel/incoming/
+demo-6-king/incoming/
 **/.DS_Store
