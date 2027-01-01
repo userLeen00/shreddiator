@@ -9,7 +9,7 @@ const pool = {...plus}; for (const c of [...made.shop, ...made.story.flatMap(s =
 ['cutting-plate.jpg', 'assembly-1.jpg', 'drive', 'assembly-2.jpg', 'one-hit-test.mp4', 'IMG_3934.jpg', 'assembly-3.jpg', 'robot-on-scale.jpg'].forEach((n, i) => { pool[n] = made.shop[i]; }); pool['IMG_4079.jpg'] = made.awards[0];
 { const by = ['IMG_4107.jpg|plan-bar.png|robot-front-right.png', 'IMG_4052.jpg|team-gloves-robot.jpg|IMG_4002.MOV', 'IMG_3966.MOV|image35.png|image36.png|robot-flipped.png|image44.png', 'IMG_3944.MOV|box-red-green.jpg|IMG_3936.MOV|IMG_3943.MOV|IMG_3973.MOV', 'IMG_3979.jpg|IMG_4049.jpg|night-lights.jpg|IMG_4057.MOV|IMG_4020.MOV', 'IMG_4005.MOV|IMG_4071.jpg|hall-seats.jpg|IMG_3999.MOV|IMG_4073.MP4', 'IMG_4006.MOV|stage-talk.jpg|IMG_4074.MP4']; made.story.forEach((s, i) => by[i].split('|').forEach((n, k) => { pool[n] = k ? s.wall[k - 1] : s.hero; })); }
 export const pic = n => { if (!pool[n]) throw new Error('no picture ' + n); return pool[n]; };
-const logos = () => { const u = el('ul', 'logos'); SPONSORS.forEach(([f, n]) => { const l = el('li'), i = el('img'); i.src = `assets/sponsors/${f}.webp`; i.alt = n; i.draggable = false; l.append(i); u.append(l); }); return u; };
+const logos = () => { const u = el('ul', 'logos'); SPONSORS.forEach(([f, n]) => { const l = el('li'), i = el('img'); i.src = `assets/sponsors/${f}.${f === 'ebtikar' ? 'svg' : 'webp'}`; i.alt = n; i.draggable = false; l.append(i); u.append(l); }); return u; };
 const link = (cls, text, to) => { const a = el('a', cls, text); a.href = to; return a; };
 const say = (o, cls) => { const d = el('div', cls); d.append(title(o.title)); if (o.lead) d.append(P(o.lead, 'lead6')); if (o.text) d.append(P(o.text, 'text6')); return d; };
 
@@ -60,7 +60,7 @@ export function map(tall) {
 export function join() {
   const d = el('div', 'join6'), w = say(JOIN, 'told'), m = P('', 'mail6'), a = link('', MAIL, `mailto:${MAIL}?subject=${encodeURIComponent('Sponsoring Shreddiator')}`), b = el('button', 'btn', 'Copy the email'); b.type = 'button'; m.append(a);
   b.onclick = async () => { let ok = false; try { await navigator.clipboard.writeText(MAIL); ok = true; } catch { const r = document.createRange(); r.selectNodeContents(a); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { ok = document.execCommand('copy'); } catch {} } b.textContent = ok ? 'Copied' : 'Select it and copy'; setTimeout(() => { b.textContent = 'Copy the email'; }, 2500); };
-  const act = el('div', 'act'), go = link('btn line', 'Write to us', a.href); act.append(b, go); w.append(m, act); const plate = new Pic(pic('plate'), 'plate6'), front = new Pic(pic('inside-front'), 'front6'); for (const p of [plate, front]) p.box.append(el('figcaption', '', p.c.cap)); const r = el('div', 'steel6'); r.append(front.box, plate.box); d.append(w, r); return {d, w, pics: [front, plate]};
+  const act = el('div', 'act'), go = link('btn line', 'Write to us', a.href); act.append(b, go); w.append(m, act); const r = el('div', 'with6'); r.append(P('Already with us', 'lead6'), logos()); d.append(w, r); return {d, w, r, pics: []};
 }
 
 /* ---------- the chain that shows how far you are ---------- */

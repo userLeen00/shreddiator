@@ -129,10 +129,10 @@ export function buildRobot({env, phone, tex}) {
   /* the weapon: one block of H13 steel, wide tooth on one end, counterweight on the other */
   const spin = new THREE.Group(); spin.position.set(0, HUB.y, HUB.z); root.add(spin); K = 5; tag(spin); parts.push({m: spin, p: spin.position.clone(), d: new THREE.Vector3(0, 0.02, 0.3)});
   // demo 6: read off Leen's photos. One side is long and thin with a hooked tooth, the other is short and thick. Both sides balance on the axle.
-  const long = () => { const s = new THREE.Shape(); s.moveTo(-0.034, 0.163); s.quadraticCurveTo(-0.004, 0.17, 0.027, 0.155); s.lineTo(0.021, 0.128); s.quadraticCurveTo(0.018, 0.09, 0.03, 0.045); s.lineTo(0.03, 0); s.lineTo(-0.03, 0); s.lineTo(-0.03, 0.045); s.quadraticCurveTo(-0.019, 0.09, -0.021, 0.125); s.closePath(); return s; };
+  const long = () => { const s = new THREE.Shape(); s.moveTo(-0.034, 0.163); s.quadraticCurveTo(-0.004, 0.17, 0.027, 0.155); s.lineTo(0.021, 0.128); s.quadraticCurveTo(0.024, 0.09, 0.034, 0.045); s.lineTo(0.034, 0); s.lineTo(-0.034, 0); s.lineTo(-0.034, 0.045); s.quadraticCurveTo(-0.025, 0.09, -0.021, 0.125); s.closePath(); return s; };
   const short = () => { const s = new THREE.Shape(); s.moveTo(-0.034, 0); s.lineTo(-0.038, -0.04); s.lineTo(-0.05, -0.098); s.quadraticCurveTo(0, -0.118, 0.05, -0.098); s.lineTo(0.038, -0.04); s.lineTo(0.034, 0); s.closePath(); return s; };
   const hub = () => { const s = new THREE.Shape(); s.absarc(0, 0, 0.05, 0, Math.PI * 2, false); s.holes.push(ring(0, 0, 0.018)); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + 0.52; s.holes.push(ring(Math.cos(a) * 0.034, Math.sin(a) * 0.034, 0.0045)); } return s; };
-  const wCore = side(plate(long(), 0.026, 0.0016)), w1 = side(plate(short(), 0.058, 0.0024)), w2 = side(plate(hub(), 0.05, 0.002));
+  const wCore = side(plate(long(), 0.039, 0.002)), w1 = side(plate(short(), 0.058, 0.0024)), w2 = side(plate(hub(), 0.05, 0.002));
   const blades = []; const weapon = mat => { const g = new THREE.Group(); for (const q of [wCore, w1, w2]) { const m = new THREE.Mesh(q, mat); m.castShadow = m.receiveShadow = mat === M.tool; g.add(m); } return g; };
   const main = weapon(M.tool); spin.add(main);
   // fast steel smears: faint copies trail behind the tooth

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="loading">
-<header id="bar"><a id="brand" href="#start" aria-label="Shreddiator, back to the start"></a>
+<header id="bar"><div id="mark"><a id="brand" href="#start" aria-label="Shreddiator, back to the start"></a></div>
   <nav id="nav" aria-label="Parts of the page"><a href="#robot">Build</a><a href="#weapon">Weapon</a><a href="#story">Story</a><a href="#fight">Fight</a><a href="#won">Awards</a><a href="#map">Next</a><a href="#team">Team</a></nav>
   <div id="tools"><a id="spon" href="#join">Sponsor us</a><button id="play" type="button" aria-pressed="false">Play</button><button id="sound" type="button" aria-pressed="false">Sound</button></div></header>
 <main>
@@ -22,6 +22,7 @@
   <section id="robot"><div class="back"></div><div class="front"></div></section>
   <section id="weapon"><div class="back"></div><div class="front"></div></section>
   <section id="story"><div class="back"></div><div class="front"></div></section>
+  <section id="road" aria-hidden="true"><div class="back"></div><div class="front"></div></section>
   <section id="fight"><div class="back"></div><div class="front"></div></section>
   <section id="credits"><div class="back"></div><div class="front"></div></section>
   <section id="won"><div class="back"></div><div class="front"></div></section>
@@ -31,8 +32,9 @@
   <section id="end"><div class="back"></div><div class="front"></div></section>
 </main>
 <canvas id="view" aria-hidden="true"></canvas>
-<div id="smoke" aria-hidden="true"><i></i><i></i></div><div id="dark" aria-hidden="true"></div>
+<div id="smoke" aria-hidden="true"><i></i><i></i></div><div id="dark" aria-hidden="true"></div><div id="cine" aria-hidden="true"><i></i><i></i></div>
 <dialog id="big" aria-label="Picture"><button type="button" class="x" aria-label="Close">Close</button><button type="button" class="prev" aria-label="Picture before">Back</button><figure></figure><button type="button" class="next" aria-label="Next picture">Next</button></dialog>
+<script src="assets/sounds.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

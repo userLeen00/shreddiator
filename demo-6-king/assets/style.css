@@ -182,7 +182,7 @@ dialog button{position:absolute;z-index:2;padding:12px 18px;font-weight:700;back
 .giant{top:19vh}.giant.cut{--h:min(34vh,calc(88vw/var(--long)))}footer .act{justify-content:center;margin:12px 0 14px}.only{font-size:clamp(22px,2.2vw,34px);font-weight:800;text-shadow:0 0 14px #000,0 0 4px #000}.footer-name{font-size:min(8vw,11vh);line-height:1.05;margin-bottom:.02em}
 
 /* narrower computers */
-@media (max-width:1240px){.live:not(.up) .by span{display:none}.live:not(.up) #bar{gap:16px}.live:not(.up) #tools button{padding:7px 10px;min-width:0}}
+@media (max-width:1240px){.live:not(.up) #bar{gap:16px}.live:not(.up) #tools button{padding:7px 10px;min-width:0}}
 /* phones */
 .up{--pad:18px}.up #bar{gap:8px 10px}.up #brand{--h:13px}.up .by{margin:0;font-size:13px}.up #tools{width:100%;order:2;justify-content:flex-end;margin:0}.up #tools button,.up #spon{font-size:14px;padding:5px 11px}.up #spon{margin-right:auto}.up #nav a{font-size:13.5px}
 .up .rail{right:3px;width:14px;top:17vh;bottom:4vh}.up .rail i{background-size:14px 28px}.up .rail a{display:none}
@@ -195,6 +195,17 @@ dialog button{position:absolute;z-index:2;padding:12px 18px;font-weight:700;back
 .up .join6{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:2vh;padding:17.5vh 28px 0 18px}.up .join6 .cut{--h:min(5vh,calc(82vw/var(--long)))}.up .steel6{height:30vh}.up .front6{display:none}.up .plate6{bottom:auto;top:2vh}.up .mail6{margin:2vh 0 1.4vh;font-size:19px}
 .up .giant.cut{--h:min(20vh,calc(94vw/var(--long)))}.up .giant{top:24vh}.up footer .btn{min-height:44px;padding:0 16px;font-size:15px}.up .footer-name{font-size:13vw}
 
+
+/* the name, and who made it, stand on two lines */
+#mark{display:grid;gap:5px;justify-items:start}#mark .by{margin:0;font-size:12px;line-height:1}
+/* the picture gets the shape of a film */
+#cine{--b:7.5vh;position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(80% 80% at 50% 50%,transparent 55%,rgba(2,5,12,calc(.62*var(--c,0))))}#cine i{position:absolute;left:0;right:0;height:var(--b);background:#000;transform:scaleY(var(--c,0))}#cine i:first-child{top:0;transform-origin:50% 0}#cine i:last-child{bottom:0;transform-origin:50% 100%}
+.b-long,.b-short{bottom:11vh}.b-balance{bottom:10vh}
+/* the ones who are already with us */
+.with6{display:grid;gap:18px}.join6 .logos{grid-template-columns:1fr}.join6 .logos li{height:20vh;padding:2.4vh 2vw}.join6 .logos img{max-height:13vh}
+.logos img[src$=svg]{width:min(82%,290px)}
+.credit.dev{margin-top:10px;font-weight:500;color:var(--ash)}
+.up #mark{gap:4px}.up #mark .by{font-size:11px}.up #cine{--b:4vh}.up .with6{gap:8px}.up .join6 .logos{grid-template-columns:repeat(3,minmax(0,1fr))}.up .join6 .logos li{height:12vh;padding:8px}.up .join6 .logos img{max-width:92%;max-height:8vh}
 /* the still page */
 .plain .lead::before{display:none}.plain #view,.plain #smoke,.plain #dark,.plain #tools,.plain #hint,.plain #enter,.plain .jaw,.plain .dot,.plain #thread,.plain .rays,.plain .ghost,.plain .eyes{display:none}.plain #bar{position:sticky;background:var(--black)}.plain section{padding:7vh var(--pad);scroll-margin-top:70px}.plain :is(.say,.sign,.home,.back,.front,.lead,.info,.card,.words,.film,.prize,.crew,.one,.body,.who,.group,.giant,footer,.reel,.gate,.chapter){position:static!important;transform:none!important;opacity:1;visibility:visible;width:auto!important;max-width:none;height:auto!important;margin:0;padding:0;text-align:left!important;overflow:visible}.plain .reel{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.plain .chapter{grid-column:1/-1}.plain .reel .pic{width:100%;margin:0}.plain :is(.reel figcaption,.chapter p,.tag){opacity:1;transform:none;position:static}.plain .card{margin-top:40px}.plain .crew{margin-top:50px;flex-wrap:wrap}.plain .body{width:260px;margin:auto}.plain :is(.film,.prize,.group){max-width:1000px;margin:30px auto 0}.plain #start .fill{position:static;max-width:1000px;margin:auto}.plain #start .fill .frame{position:relative;height:auto;aspect-ratio:16/9}.plain #start .fill img{position:static}.plain :is(.film,.prize,.group) .frame{max-height:80vh}.plain .words{margin:18px 0 50px!important}.plain .words .cut,.plain .who .cut{--h:min(48px,calc(80vw/var(--long)))!important}.plain .who{align-items:flex-start!important;margin-top:16px!important}.plain .who svg,.plain .giant svg,.plain .words svg{margin-inline:0}.plain .sr{position:static;width:auto;height:auto;clip-path:none;font-size:46px;font-weight:800}.plain .cut .sr{display:none}.plain .footer-name{clip-path:none;background-position:50% 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -203,3 +214,9 @@ dialog button{position:absolute;z-index:2;padding:12px 18px;font-weight:700;back
 
 /* the still page */
 .plain :is(.rail,#dims,.screen,.pulse6,.count){display:none}.plain #tools{display:block}.plain #tools button{display:none}.plain :is(.beat,.chap,.backed,.credits,.window,.mapwrap,.join6,.pile,.steel6,.front6,.plate6,.told){position:static!important;display:block;transform:none!important;translate:none;opacity:1!important;visibility:visible!important;width:auto!important;max-width:none;height:auto!important;padding:0;margin:0 0 40px;text-align:left;-webkit-mask:none;mask:none}.plain .chap .told :is(.lead6,.text6){opacity:1!important;transform:none!important}.plain .pile{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.plain .pile .pic,.plain .pile .pic.top{position:relative;left:auto;top:auto;width:100%;transform:none;filter:none}.plain .pile figcaption{opacity:1}.plain .front6{max-width:420px}.plain .roll{transform:none!important}.plain .big6,.plain .row:has(.job:empty){text-align:left}.plain .big6 svg{margin-inline:0}.plain .row .job{text-align:left}.plain .logos li{height:180px}.plain .over{position:static}.plain :is(.beat,.told,.big6) .cut{--h:min(56px,calc(84vw/var(--long)))!important}
+
+.plain #cine{display:none}.plain .join6 .logos{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+.plain #road{display:none}
+.own img{-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
+.body.own::before{background:radial-gradient(50% 50% at 50% 40%,rgba(255,112,34,.62),rgba(190,62,14,.3) 45%,transparent 72%)}
